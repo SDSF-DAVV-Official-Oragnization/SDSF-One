@@ -332,6 +332,16 @@ a {
   opacity: 0.8;
 }
 
+.chronicle-nav-link.chronicle-nav-static {
+  cursor: default;
+  user-select: none;
+}
+
+.chronicle-nav-link.chronicle-nav-static:hover {
+  background: transparent;
+  color: #1e293b;
+}
+
 /* Right Search & Login Area in Navigation Bar */
 .chronicle-nav-right {
   display: flex;
@@ -945,7 +955,7 @@ a {
   color: var(--blue-featured);
 }
 
-/* Badge below title (UPDATED badge) */
+/* Badge below title (NEW splatter sticker / UPDATED badge) */
 .clean-notice-badge-wrapper {
   margin-left: 18px;
   margin-top: 6px;
@@ -964,6 +974,55 @@ a {
 .clean-badge-primary {
   background: var(--blue-badge);
   color: #ffffff;
+}
+
+.clean-badge-new-sticker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  line-height: 0;
+  filter: drop-shadow(0 1px 2px rgba(136, 19, 55, 0.25));
+}
+
+.new-sticker-svg {
+  width: 52px;
+  height: 27px;
+  display: block;
+  overflow: visible;
+}
+
+.new-sticker-gradient-sweep {
+  animation: newStickerSweep 2.4s linear infinite;
+}
+
+@keyframes newStickerSweep {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-92px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .new-sticker-gradient-sweep {
+    animation: none;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .clean-badge-neutral {
@@ -2083,6 +2142,35 @@ a {
 /* ==========================================================================
    RESPONSIVE DESIGN
    ========================================================================== */
+@media (max-width: 1360px) {
+  .chronicle-nav-link {
+    padding: 12px 12px;
+    font-size: 0.8rem;
+    gap: 6px;
+  }
+  .chronicle-search-container {
+    width: 195px;
+  }
+}
+
+@media (max-width: 1120px) {
+  .chronicle-navbar-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+  .chronicle-nav-list {
+    flex-wrap: wrap;
+  }
+  .chronicle-nav-right {
+    justify-content: flex-end;
+    padding-top: 0;
+  }
+  .chronicle-search-container {
+    width: 280px;
+  }
+}
+
 @media (max-width: 1024px) {
   .masthead-inner {
     grid-template-columns: 1fr;

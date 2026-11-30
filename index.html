@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>General Notices &amp; Circulars | SDSF Live</title>
-  <link rel="stylesheet" href="css/style.css?v=2.4">
+  <link rel="stylesheet" href="css/style.css?v=2.5">
   <link rel="icon" type="image/png" href="Photoes/departmentlogo_transparent.png">
 </head>
 <body>
@@ -114,6 +114,14 @@
             <svg class="nav-icon" width="16" height="16" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2h7l4 4v10a2 2 0 01-2 2H5a2 2 0 01-2-2V4a2 2 0 012-2zm6 1.5V7h3.5L11 3.5zM6 10v1.5h8V10H6zm0 3v1.5h8V13H6z"></path></svg>
             <span class="nav-text">FORMS</span>
           </a>
+        </li>
+
+        <!-- COMMITTEE Tab (Static placeholder) -->
+        <li class="chronicle-nav-item">
+          <span class="chronicle-nav-link chronicle-nav-static" aria-disabled="true">
+            <svg class="nav-icon" width="16" height="16" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"></path></svg>
+            <span class="nav-text">COMMITTEE</span>
+          </span>
         </li>
       </ul>
 
@@ -300,10 +308,42 @@
                                   </h3>
               </div>
 
-              <!-- Badge below title if present (e.g. UPDATED badge on first card) -->
+              <!-- Badge below title if present (NEW splatter sticker on featured card) -->
                               <div class="clean-notice-badge-wrapper">
-                  <span class="clean-notice-badge clean-badge-primary">
-                    UPDATED                  </span>
+                  <span class="clean-notice-badge clean-badge-new-sticker" title="New Circular">
+                    <span class="sr-only">NEW</span>
+                    <svg class="new-sticker-svg" viewBox="0 0 92 48" aria-hidden="true" focusable="false">
+                      <defs>
+                        <clipPath id="newStickerClip">
+                          <path d="M15 9 L19 3 L24 8 L30 4 L35 1 L40 7 L46 2 L51 7 L57 2 L62 8 L68 3 L72 9 L79 5 L82 11 L88 10 L85 16 L90 22 L84 26 L89 32 L83 36 L85 42 L77 40 L72 45 L66 40 L60 46 L54 40 L48 45 L42 39 L36 46 L30 40 L24 45 L18 39 L12 44 L10 37 L4 38 L7 31 L2 25 L8 20 L3 13 L10 12 L8 5 Z"/>
+                        </clipPath>
+                        <linearGradient id="newStickerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                          <stop offset="0%" stop-color="#e885ff"/>
+                          <stop offset="14%" stop-color="#881313"/>
+                          <stop offset="32%" stop-color="#eb1616"/>
+                          <stop offset="44%" stop-color="#d916f2"/>
+                          <stop offset="50%" stop-color="#e885ff"/>
+                          <stop offset="64%" stop-color="#881313"/>
+                          <stop offset="82%" stop-color="#eb1616"/>
+                          <stop offset="94%" stop-color="#d916f2"/>
+                          <stop offset="100%" stop-color="#e885ff"/>
+                        </linearGradient>
+                      </defs>
+                      <g clip-path="url(#newStickerClip)">
+                        <rect class="new-sticker-gradient-sweep" x="0" y="0" width="184" height="48" fill="url(#newStickerGrad)"/>
+                      </g>
+                      <g fill="rgba(25, 0, 10, 0.55)" transform="translate(1.1, 1.1)">
+                        <path d="M20.5 33 V15 H23.9 L31.3 27.2 V15 H34.5 V33 H31.1 L23.7 20.8 V33 Z"/>
+                        <path d="M39 15 H51 V18.2 H42.3 V22.4 H49.5 V25.6 H42.3 V29.8 H51 V33 H39 Z"/>
+                        <path d="M55 15 H58.2 V28.5 L62.6 21.5 H65.4 L69.8 28.5 V15 H73 V33 H69.4 L64 24.6 L58.6 33 H55 Z"/>
+                      </g>
+                      <g fill="#ffffff">
+                        <path d="M20.5 33 V15 H23.9 L31.3 27.2 V15 H34.5 V33 H31.1 L23.7 20.8 V33 Z"/>
+                        <path d="M39 15 H51 V18.2 H42.3 V22.4 H49.5 V25.6 H42.3 V29.8 H51 V33 H39 Z"/>
+                        <path d="M55 15 H58.2 V28.5 L62.6 21.5 H65.4 L69.8 28.5 V15 H73 V33 H69.4 L64 24.6 L58.6 33 H55 Z"/>
+                      </g>
+                    </svg>
+                  </span>
                 </div>
                           </div>
           </article>
