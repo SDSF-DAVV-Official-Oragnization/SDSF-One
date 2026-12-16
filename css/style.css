@@ -876,9 +876,20 @@ a {
   font-weight: 500;
 }
 
-.infos-slash {
-  color: #cbd5e1;
-  margin: 0 4px;
+.academic-calendar-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 28px;
+  color: #1e40af;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.academic-calendar-link:hover,
+.academic-calendar-link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* Notice Cards List */
