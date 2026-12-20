@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SDSF Live - School of Data Science & Forecasting, DAVV Indore
+   SDSF ONE - School of Data Science & Forecasting, DAVV Indore
    Theme: Editorial Academic (Chronicle Clean Aesthetic)
    ========================================================================== */
 
@@ -875,6 +875,75 @@ a {
   font-size: 0.85rem;
   font-weight: 500;
 }
+
+.flyer-dialog {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 18px 65px #02061755;
+  overflow: hidden;
+  max-width: none;
+  max-height: none;
+  /* Fit the 3:4 poster below a 48px toolbar with 12px outer margins. */
+  width: min(94vw, 75vh - 54px);
+  width: min(94vw, 75dvh - 54px);
+}
+
+.flyer-dialog::backdrop {
+  background: rgba(10, 20, 38, .68);
+  backdrop-filter: blur(5px);
+}
+body:has(.flyer-dialog[open]) { overflow: hidden; }
+.flyer-dialog form {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 6px 0 14px;
+  height: 48px;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--primary-navy);
+  font: 700 14px var(--font-sans);
+}
+.flyer-dialog strong {
+  margin-right: auto;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.flyer-dialog button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 50%;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+.flyer-dialog button:hover { background: var(--active-tab-bg); }
+.flyer-dialog button:focus-visible { outline: 2px solid var(--blue-featured); }
+.flyer-viewport { overflow: auto; overscroll-behavior: contain; }
+.flyer-viewport img {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: zoom-in;
+}
+.flyer-dialog.enlarged { width: min(96vw, 1100px); }
+.flyer-dialog.enlarged .flyer-viewport {
+  max-height: calc(100vh - 72px);
+  max-height: calc(100dvh - 72px);
+}
+.flyer-dialog.enlarged img {
+  min-width: 760px;
+  max-width: none;
+  cursor: zoom-out;
+}
+.flyer-dialog.enlarged .zoom-plus { display: none; }
 
 .academic-calendar-link {
   display: inline-flex;
