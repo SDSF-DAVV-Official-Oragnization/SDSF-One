@@ -1,9 +1,57 @@
 /**
- * SDSF Live - School of Data Science & Forecasting
+ * SDSF ONE - School of Data Science & Forecasting
  * Frontend Application Interactivity Script
  */
 
+function setupFlyerDialog() {
+  const links = document.querySelectorAll('[data-flyer]');
+  if (!links.length || !window.HTMLDialogElement) return;
+
+  const dialog = document.createElement('dialog');
+  dialog.className = 'flyer-dialog';
+  dialog.setAttribute('aria-label', 'January 2027 admissions flyer');
+  dialog.innerHTML = `
+    <form method="dialog">
+      <strong>Admissions &middot; Jan 2027</strong>
+      <button type="button" class="flyer-zoom" aria-label="Zoom in" title="Zoom in">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/><path class="zoom-plus" d="M10 7v6"/>
+        </svg>
+      </button>
+      <button aria-label="Close flyer" title="Close flyer" autofocus>
+        <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </form>
+    <div class="flyer-viewport">
+      <img width="1728" height="2304" alt="SDSF January 2027 bi-annual admissions. Limited seats available for M.Sc., M.Tech. and MBA programmes.">
+    </div>`;
+  document.body.append(dialog);
+  const viewport = dialog.querySelector('.flyer-viewport');
+  const zoom = dialog.querySelector('.flyer-zoom');
+  const poster = viewport.querySelector('img');
+  function setZoom(enlarged, x = 0, y = 0) {
+    dialog.classList.toggle('enlarged', enlarged);
+    zoom.title = enlarged ? 'Zoom out' : 'Zoom in';
+    zoom.setAttribute('aria-label', zoom.title);
+    viewport.scrollTo(x * poster.clientWidth - viewport.clientWidth / 2,
+                      y * poster.clientHeight - viewport.clientHeight / 2);
+  }
+  zoom.onclick = () => setZoom(!dialog.classList.contains('enlarged'));
+  poster.onclick = event => setZoom(!dialog.classList.contains('enlarged'),
+    event.offsetX / poster.clientWidth, event.offsetY / poster.clientHeight);
+  dialog.onclick = event => {
+    if (event.target === dialog) dialog.close();
+  };
+  links.forEach(link => link.addEventListener('click', event => {
+    event.preventDefault();
+    poster.src = link.href;
+    dialog.showModal();
+    setZoom(false);
+  }));
+}
+
 document.addEventListener('DOMContentLoaded', function () {
+  setupFlyerDialog();
   initClock();
   initNoticeData();
   initCategoryFromUrl();
