@@ -9,21 +9,21 @@ function setupFlyerDialog() {
 
   const dialog = document.createElement('dialog');
   dialog.className = 'flyer-dialog';
-  dialog.setAttribute('aria-label', 'January 2027 admissions flyer');
+  dialog.setAttribute('aria-labelledby', 'notice-image-title');
   dialog.innerHTML = `
     <form method="dialog">
-      <strong>Admissions &middot; Jan 2027</strong>
+      <strong id="notice-image-title"></strong>
       <button type="button" class="flyer-zoom" aria-label="Zoom in" title="Zoom in">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/><path class="zoom-plus" d="M10 7v6"/>
         </svg>
       </button>
-      <button aria-label="Close flyer" title="Close flyer" autofocus>
+      <button aria-label="Close notice" title="Close notice" autofocus>
         <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
       </button>
     </form>
     <div class="flyer-viewport">
-      <img width="1728" height="2304" alt="SDSF January 2027 bi-annual admissions. Limited seats available for M.Sc., M.Tech. and MBA programmes.">
+      <img width="1728" height="2304" alt="">
     </div>`;
   document.body.append(dialog);
   const viewport = dialog.querySelector('.flyer-viewport');
@@ -44,6 +44,9 @@ function setupFlyerDialog() {
   };
   links.forEach(link => link.addEventListener('click', event => {
     event.preventDefault();
+    dialog.querySelector('strong').textContent = link.dataset.flyer || 'Admissions · Jan 2027';
+    poster.alt = link.dataset.flyer ? link.textContent.trim() :
+      'SDSF January 2027 bi-annual admissions. Limited seats available for M.Sc., M.Tech. and MBA programmes.';
     poster.src = link.href;
     dialog.showModal();
     setZoom(false);
@@ -56,129 +59,24 @@ document.addEventListener('DOMContentLoaded', function () {
   initNoticeData();
   initCategoryFromUrl();
   initPlacementGallery();
-  initDropdowns();
+  if (document.getElementById('ttFilterCourse')) filterTimetable();
 });
 
-// Dropdown menu behavior for TIME TABLE & Header navigation
-function initDropdowns() {
-  document.addEventListener('click', function (e) {
-    const toggle = e.target.closest('.chronicle-dropdown-toggle');
-    const dropdown = e.target.closest('.chronicle-dropdown');
-
-    if (toggle && dropdown) {
-      e.preventDefault();
-      e.stopPropagation();
-      const menu = dropdown.querySelector('.chronicle-dropdown-menu');
-      const wasOpen = dropdown.classList.contains('open');
-      document.querySelectorAll('.chronicle-dropdown.open').forEach(d => {
-        d.classList.remove('open');
-        d.querySelector('.chronicle-dropdown-menu')?.classList.remove('show');
-        d.querySelector('.chronicle-dropdown-toggle')?.setAttribute('aria-expanded', 'false');
-      });
-      if (!wasOpen) {
-        dropdown.classList.add('open');
-        if (menu) menu.classList.add('show');
-        toggle.setAttribute('aria-expanded', 'true');
-      }
-    } else if (!e.target.closest('.chronicle-dropdown-menu')) {
-      document.querySelectorAll('.chronicle-dropdown.open').forEach(d => {
-        d.classList.remove('open');
-        d.querySelector('.chronicle-dropdown-menu')?.classList.remove('show');
-        d.querySelector('.chronicle-dropdown-toggle')?.setAttribute('aria-expanded', 'false');
-      });
-    }
-  });
-
-  // Handle dropdown item click on timetable page
-  document.querySelectorAll('.chronicle-dropdown-item').forEach(item => {
-    item.addEventListener('click', function (e) {
-      const href = this.getAttribute('href') || '';
-      document.querySelectorAll('.chronicle-dropdown.open').forEach(d => {
-        d.classList.remove('open');
-        d.querySelector('.chronicle-dropdown-menu')?.classList.remove('show');
-      });
-
-      if ((window.location.pathname.endsWith('timetable.html') || window.location.pathname.endsWith('/timetable')) && href.includes('#')) {
-        const targetId = href.split('#')[1];
-        const targetEl = document.getElementById(targetId);
-        if (targetEl) {
-          e.preventDefault();
-          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          if (history.pushState) {
-            history.pushState(null, '', `#${targetId}`);
-          }
-        }
-      }
-    });
-  });
-
-  // Handle URL query parameters or hash on timetable page
-  if (window.location.pathname.includes('timetable')) {
-    const hash = window.location.hash;
-    const urlParams = new URLSearchParams(window.location.search);
-    const type = urlParams.get('type') || (hash ? hash.replace('#', '') : null);
-    let targetEl = null;
-
-    if (type === 'academic' || hash === '#academic-timetable') {
-      targetEl = document.getElementById('academic-timetable') || document.getElementById('academic-tt-details');
-    } else if (type === 'exam' || type === 'examination' || hash === '#examination-timetable') {
-      targetEl = document.getElementById('examination-timetable') || document.getElementById('exam-tt-details');
-    }
-
-    if (targetEl) {
-      setTimeout(() => {
-        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 150);
-    }
-  }
-}
-
-// Function to switch between Academic and Examination timetables
-function selectTimetableType(type) {
-  const academicDetails = document.getElementById('academic-timetable') || document.getElementById('academic-tt-details');
-  const examDetails = document.getElementById('examination-timetable') || document.getElementById('exam-tt-details');
-
-  // Close open dropdowns
-  document.querySelectorAll('.chronicle-dropdown.open').forEach(d => {
-    d.classList.remove('open');
-    d.querySelector('.chronicle-dropdown-menu')?.classList.remove('show');
-  });
-
-  if (type === 'academic' && academicDetails) {
-    academicDetails.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  } else if ((type === 'exam' || type === 'examination') && examDetails) {
-    examDetails.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-}
-
-// Simple and formal timetable filter by Course and Semester
 function filterTimetable() {
-  const course = document.getElementById('ttFilterCourse')?.value || 'all';
-  const sem = document.getElementById('ttFilterSem')?.value || 'all';
-
-  const semBlocks = document.querySelectorAll('.tt-semester');
-  semBlocks.forEach(block => {
-    const blockCourse = block.getAttribute('data-course');
-    const blockSem = block.getAttribute('data-sem');
-
-    const courseMatch = (course === 'all' || blockCourse === course);
-    const semMatch = (sem === 'all' || blockSem === sem);
-
-    if (courseMatch && semMatch) {
-      block.style.display = '';
-    } else {
-      block.style.display = 'none';
-    }
-  });
-
-  // Toggle visibility of parent sections if all child semester blocks are filtered out
+  const course = document.getElementById('ttFilterCourse').value;
+  const sem = document.getElementById('ttFilterSem').value;
+  let count = 0;
   document.querySelectorAll('.tt-section').forEach(section => {
-    const allSemesters = section.querySelectorAll('.tt-semester');
-    if (allSemesters.length > 0) {
-      const visibleSemesters = Array.from(allSemesters).filter(s => s.style.display !== 'none');
-      section.style.display = visibleSemesters.length > 0 ? '' : 'none';
-    }
+    let matches = 0;
+    section.querySelectorAll('.tt-semester').forEach(block => {
+      block.hidden = (course !== 'all' && block.dataset.course !== course) ||
+                     (sem !== 'all' && block.dataset.sem !== sem);
+      if (!block.hidden) matches++;
+    });
+    section.hidden = matches === 0;
+    count += matches;
   });
+  document.getElementById('ttEmpty').hidden = count > 0;
 }
 
 function resetTimetableFilter() {
@@ -361,22 +259,6 @@ window.onclick = function (event) {
     event.target.classList.remove('active');
   }
 };
-
-// Timetable Page Interactivity (Image 5 logic)
-function applyTimetableFilter() {
-  const session = document.getElementById('tt-session')?.value || 'All';
-  const semester = document.getElementById('tt-semester')?.value || 'All';
-  const program = document.getElementById('tt-program')?.value || 'All';
-  const branch = document.getElementById('tt-branch')?.value || 'All';
-
-  alert(`Timetable Query Applied:\nSession: ${session}\nSemester: ${semester}\nProgram: ${program}\nBranch: ${branch}\nStatus: No timetables published yet for the selected query.`);
-}
-
-function resetTimetableFilter() {
-  const selects = document.querySelectorAll('.timetable-filter-box select');
-  selects.forEach(sel => sel.selectedIndex = 0);
-  alert('Timetable filters have been reset.');
-}
 
 function showCoordinators() {
   alert('Class Coordinators (SDSF DAVV):\n1. M.Sc. Data Science: Dr. Ajay Kumar\n2. M.Tech AI & Data Science: Dr. Preeti Saxena\n3. M.Tech Executive: Dr. V. B. Gupta\nContact: coordinator-sdsf@dauniv.ac.in');

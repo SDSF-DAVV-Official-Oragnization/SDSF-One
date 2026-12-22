@@ -20,9 +20,13 @@
     .tt-section { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 4px; padding: 20px 22px; margin-bottom: 20px; }
     .tt-section h3 { font-size: 1.25rem; font-weight: 700; color: #1e293b; margin: 16px 0 8px; line-height: 1.35; }
     .tt-section > h3:first-child { margin-top: 0; }
-    .tt-pdf { margin: 6px 0 16px; font-size: 0.9rem; }
-    .tt-pdf a { color: #1d4ed8; text-decoration: underline; font-weight: 500; margin-right: 12px; }
-    .tt-pdf a:hover { color: #1e40af; }
+    .tt-week td { white-space: nowrap; }
+    .tt-week td:first-child { position: sticky; left: 0; font-weight: 600; box-shadow: 1px 0 #cbd5e1; }
+    .tt-filter-group { max-width: 100%; flex-wrap: wrap; }
+    .tt-filter-select { max-width: 100%; }
+    .tt-section, .timetable-view-container { min-width: 0; }
+    .tt-table a { color: #1d4ed8; text-decoration: underline; }
+    @media (max-width: 640px) { .tt-section { padding: 12px; } }
     .tt-semester { margin-top: 20px; padding-top: 16px; border-top: 1px solid #e2e8f0; }
     .tt-semester:first-of-type { border-top: none; padding-top: 0; }
     .tt-semester h4 { font-size: 1.05rem; font-weight: 700; color: #1e293b; margin: 0 0 4px; }
@@ -114,21 +118,11 @@
           </a>
         </li>
 
-        <!-- TIME TABLE Tab with Dropdown -->
-        <li class="chronicle-nav-item chronicle-dropdown">
-          <a href="timetable.html" class="chronicle-nav-link active chronicle-dropdown-toggle" id="ttDropdownToggle" aria-haspopup="true" aria-expanded="false">
+        <li class="chronicle-nav-item">
+          <a href="timetable.html" class="chronicle-nav-link active" aria-current="page">
             <svg class="nav-icon" width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"></path></svg>
             <span class="nav-text">TIME TABLE</span>
-            <svg class="dropdown-chevron" width="12" height="12" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
           </a>
-          <div class="chronicle-dropdown-menu" role="menu">
-            <a href="timetable.html?type=academic#academic-timetable" class="chronicle-dropdown-item" role="menuitem" onclick="selectTimetableType('academic'); return false;">
-              <span>Academic Time Table</span>
-            </a>
-            <a href="timetable.html?type=exam#examination-timetable" class="chronicle-dropdown-item" role="menuitem" onclick="selectTimetableType('exam'); return false;">
-              <span>Examination Time Table</span>
-            </a>
-          </div>
         </li>
 
         <!-- PLACEMENTS Tab (Replaces Auditorium Booking) -->
@@ -232,10 +226,12 @@
         <label for="ttFilterCourse">Course / Program:</label>
         <select id="ttFilterCourse" class="tt-filter-select" onchange="filterTimetable()">
           <option value="all">All Courses</option>
-          <option value="aids">M.Tech (Dual Degree) AI &amp; Data Science</option>
+          <option value="aids">M.Tech. (Dual Degree) AI &amp; Data Science</option>
           <option value="mba">MBA (Business Analytics)</option>
           <option value="msc">M.Sc. (Data Science &amp; Analytics)</option>
-          <option value="ds">M.Tech (DS / BDA)</option>
+          <option value="ds">M.Tech. (Data Science / Big Data Analytics)</option>
+          <option value="weekend">M.Tech. (Data Science) — Weekend</option>
+          <option value="exec">M.Tech. (Data Science) — Executive</option>
         </select>
       </div>
 
@@ -243,11 +239,10 @@
         <label for="ttFilterSem">Semester:</label>
         <select id="ttFilterSem" class="tt-filter-select" onchange="filterTimetable()">
           <option value="all">All Semesters</option>
-          <option value="I">I Semester</option>
-          <option value="III">III Semester</option>
-          <option value="V">V Semester</option>
-          <option value="VII">VII Semester</option>
-          <option value="IX">IX Semester</option>
+          <option value="II">Semester II</option>
+          <option value="IV">Semester IV</option>
+          <option value="VI">Semester VI</option>
+          <option value="VIII">Semester VIII</option>
         </select>
       </div>
 
@@ -261,464 +256,341 @@
       <div class="tt-category-header">
         <h2>Academic Time Table</h2>
       </div>
-<!-- ============ AI & DS M.Tech (Dual Degree) Time Table ============ -->
-
-<div class="tt-section">
-    <h3>M.Tech ( Dual Degree ) Artificial Intelligence and Data Science</h3>
-    <p class="tt-pdf"><a href="AIDS%20sem%201-9%20MTECH%20.pdf" target="_blank">Download Time Table (PDF)</a></p>
-
-    <div class="tt-semester" data-course="aids" data-sem="I">
-        <h4>I Semester</h4>
-        <p class="tt-info">Room No.: A-201 &nbsp;|&nbsp; w.e.f. 20/07/2026</p>
-        <div class="tt-wrapper">
-            <table class="tt-table">
-                <thead>
-                    <tr><th>Day</th><th>9:00-10:00</th><th>10:00-11:00</th><th>11:00-11:30</th><th>11:30-12:30</th><th>12:30-1:30</th><th>1:30-2:00</th><th>2:00-3:00</th><th>3:00-4:00</th></tr>
-                </thead>
-                <tbody>
-                    <tr><td>Monday</td><td>DS6A-107</td><td>DS6A-105</td><td></td><td>DS6A-106</td><td>DS6A-101</td><td></td><td>DS6A-102</td><td></td></tr>
-                    <tr><td>Tuesday</td><td>DS6A-107</td><td>DS6A-105</td><td></td><td>DS6A-106</td><td>DS6A-101</td><td></td><td>DS6A-103</td><td>DS6A-103</td></tr>
-                    <tr><td>Wednesday</td><td>DS6A-104</td><td>DS6A-105</td><td></td><td>DS6A-106</td><td>DS6A-101</td><td></td><td>DS6A-102</td><td>DS6A-102</td></tr>
-                    <tr><td>Thursday</td><td>DS6A-104</td><td></td><td></td><td></td><td>DS6A-101</td><td></td><td>DS6A-102(Lab)</td><td>DS6A-102(Lab)</td></tr>
-                    <tr><td>Friday</td><td>DS6A-107(Lab)</td><td>DS6A-107(Lab)</td><td></td><td>DS6A-103</td><td>DS6A-103</td><td></td><td>DS6A-104(Lab)</td><td>DS6A-104(Lab)</td></tr>
-                    <tr><td>Saturday</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-                </tbody>
+      <p id="ttEmpty" role="status" hidden>No timetable is listed for this programme and semester. Try another semester or reset the filters.</p>
+      <section class="tt-section">
+        <h3>M.Tech. (Dual Degree) Artificial Intelligence and Data Science</h3>
+        <div class="tt-semester" data-course="aids" data-sem="II">
+          <h4>Semester II</h4>
+          <p class="tt-info">Room B012 &nbsp;|&nbsp; Effective 1 January 2027 &nbsp;|&nbsp; Class teacher: Ms. Priya Kushwah · 7987841403</p>
+          <div class="tt-wrapper" tabindex="0">
+            <table class="tt-table tt-week" aria-label="M.Tech. (Dual Degree) Artificial Intelligence and Data Science, Semester II schedule">
+              <thead><tr><th>Day</th><th>9:00–10:00</th><th>10:00–11:00</th><th>11:00–11:15</th><th>11:15–12:15</th><th>12:15–1:00</th><th>1:00–2:00</th><th>2:00–3:00</th><th>3:00–4:00</th></tr></thead>
+              <tbody>
+                <tr><td>Monday</td><td>DS6A-142 / DS6A-241</td><td>DS6A-172</td><td class="tt-break">Short break</td><td>DS6A-174</td><td class="tt-break">Lunch</td><td>DS6A-106</td><td>—</td><td>—</td></tr>
+                <tr><td>Tuesday</td><td>DS6A-142 / DS6A-241</td><td>DS6A-221</td><td class="tt-break">Short break</td><td>DS6A-124</td><td class="tt-break">Lunch</td><td>DS6A-106</td><td>DS6A-108</td><td>DS6A-108</td></tr>
+                <tr><td>Wednesday</td><td>DS6A-142 / DS6A-241</td><td>DS6A-172</td><td class="tt-break">Short break</td><td>DS6A-221</td><td class="tt-break">Lunch</td><td>DS6A-174 (Lab)</td><td>DS6A-174 (Lab)</td><td>—</td></tr>
+                <tr><td>Thursday</td><td>DS6A-174</td><td>DS6A-124</td><td class="tt-break">Short break</td><td>DS6A-174</td><td class="tt-break">Lunch</td><td>DS6A-106</td><td>DS6A-172</td><td>DS6A-172</td></tr>
+                <tr><td>Friday</td><td>—</td><td>DS6A-108</td><td class="tt-break">Short break</td><td>DS6A-221</td><td class="tt-break">Lunch</td><td>DS6A-106</td><td>DS6A-124 (Lab)</td><td>DS6A-124 (Lab)</td></tr>
+              </tbody>
             </table>
-        </div>
-        <div class="tt-wrapper">
-            <table class="tt-table">
-                <thead>
-                    <tr><th>Code</th><th>Title</th><th>Credits (L-T-P)</th><th>Faculty</th><th>Contact No.</th><th>Email</th></tr>
-                </thead>
-                <tbody>
-                    <tr class="tt-sub"><td colspan="6">CORE COURSES</td></tr>
-                    <tr><td>DS6A-101</td><td>Mathematics-I</td><td>4 (3-1-0)</td><td>Dr. Anupam Jain</td><td>9589883822</td><td></td></tr>
-                    <tr><td>DS6A-102</td><td>Physics</td><td>4 (2-1-2)</td><td>Kabir Beg Mirja</td><td>9669111801</td><td></td></tr>
-                    <tr><td>DS6A-103</td><td>Descriptive Statistics & Probability Theory</td><td>4 (3-1-0)</td><td>Kapil Sharma</td><td>8871463595</td><td>kapilsikhwal@gmail.com</td></tr>
-                    <tr><td>DS6A-104</td><td>Fundamentals of Programming</td><td>3 (1-1-2)</td><td>Ms. Minal Agrawal</td><td>7024130300</td><td></td></tr>
-                    <tr><td>DS6A-105</td><td>Introduction to Computer Science</td><td>3 (2-1-0)</td><td>Mr. Rajat Yadav</td><td>9826705696</td><td>rajatyadav25009@gmail.com</td></tr>
-                    <tr><td>DS6A-106</td><td>Environmental Science</td><td>3 (2-1-0)</td><td>Ms. Priya Kushwah</td><td>7987841403</td><td>kushwahpriya53@gmail.com</td></tr>
-                    <tr><td>DS6A-107</td><td>Fundamentals of Electronics</td><td>3 (1-1-2)</td><td>Mr. Animesh Masih</td><td></td><td>animesh.masih1976@gmail.com</td></tr>
-                    <tr class="tt-sub"><td colspan="6">COMPREHENSIVE VIVA-VOCE</td></tr>
-                    <tr><td></td><td>Comprehensive Viva-Voce</td><td>4</td><td></td><td></td><td></td></tr>
-                    <tr class="tt-sub"><td colspan="2">Total Credits</td><td colspan="4">28</td></tr>
-                </tbody>
+          </div>
+          <div class="tt-wrapper" tabindex="0">
+            <table class="tt-table" aria-label="M.Tech. (Dual Degree) Artificial Intelligence and Data Science, Semester II courses">
+              <thead><tr><th>Code</th><th>Title</th><th>Credits (L-T-P)</th><th>Faculty</th></tr></thead>
+              <tbody>
+                <tr class="tt-sub"><td colspan="4">Core courses</td></tr>
+                <tr><td>DS6A-106</td><td>Data Structures</td><td>4 (3-1-0)</td><td>SS · Dr. Smita Shandilya</td></tr>
+                <tr><td>DS6A-172</td><td>Mathematics II</td><td>4 (3-1-0)</td><td>AB · Dr. Abhilasha Bhagwat</td></tr>
+                <tr><td>DS6A-174</td><td>Physics II</td><td>4 (3-0-2)</td><td>AS · Mr. Ayan Shah</td></tr>
+                <tr><td>DS6A-108</td><td>Introduction to Probability Theory</td><td>3 (3-0-0)</td><td>PM · Dr. Priyanka Malviya</td></tr>
+                <tr><td>DS6A-221</td><td>Engineering Economics</td><td>3 (3-0-0)</td><td>PK · Ms. Priya Kushwah</td></tr>
+                <tr><td>DS6A-124</td><td>Microprocessor</td><td>3 (2-0-2)</td><td>AM · Dr. Animesh Masih</td></tr>
+                <tr class="tt-sub"><td colspan="4">Electives</td></tr>
+                <tr><td>DS6A-241</td><td>Communication Skills</td><td>3 (3-0-0)</td><td>MK · Dr. Meenu Kumar</td></tr>
+                <tr><td>DS6A-142</td><td>Indian Science and Society</td><td>3 (3-0-0)</td><td>DS · Ms. Deepika Sharma</td></tr>
+                <tr class="tt-sub"><td colspan="4">Project / Viva</td></tr>
+                <tr><td>DS6A-251</td><td>Comprehensive Viva</td><td>4</td><td>—</td></tr>
+                <tr class="tt-sub"><td colspan="2">Total credits</td><td colspan="2">28</td></tr>
+              </tbody>
             </table>
+          </div>
         </div>
-        <p><strong>Class Teacher:</strong> Ms. Priya Kushwah (7987841403)</p>
+        <div class="tt-semester" data-course="aids" data-sem="IV">
+          <h4>Semester IV</h4>
+          <p class="tt-info">Room B002 &nbsp;|&nbsp; Effective 18 December 2026 &nbsp;|&nbsp; Class teacher: Ms. Ritika Verma · 8319154613</p>
+          <div class="tt-wrapper" tabindex="0">
+            <table class="tt-table tt-week" aria-label="M.Tech. (Dual Degree) Artificial Intelligence and Data Science, Semester IV schedule">
+              <thead><tr><th>Day</th><th>9:00–10:00</th><th>10:00–11:00</th><th>11:00–11:15</th><th>11:15–12:15</th><th>12:15–1:00</th><th>1:00–2:00</th><th>2:00–3:00</th><th>3:00–4:00</th><th>4:00–5:00</th></tr></thead>
+              <tbody>
+                <tr><td>Monday</td><td>—</td><td>—</td><td class="tt-break">Short break</td><td>DS6A-210</td><td class="tt-break">Lunch</td><td>DS6A-274</td><td>DS6A-272</td><td>DS6A-272</td><td>—</td></tr>
+                <tr><td>Tuesday</td><td>—</td><td>—</td><td class="tt-break">Short break</td><td>DS6A-210</td><td class="tt-break">Lunch</td><td>DS6A-274</td><td>DS6A-423</td><td colspan="2">DS6A-210 (Lab)</td></tr>
+                <tr><td>Wednesday</td><td>DS6A-276</td><td>DS6A-208</td><td class="tt-break">Short break</td><td>DS6A-224 / DS6A-406</td><td class="tt-break">Lunch</td><td>DS6A-274</td><td>DS6A-423</td><td>DS6A-272</td><td>—</td></tr>
+                <tr><td>Thursday</td><td>DS6A-224</td><td>DS6A-224</td><td class="tt-break">Short break</td><td>DS6A-423</td><td class="tt-break">Lunch</td><td>DS6A-423 (Lab)</td><td>DS6A-423 (Lab)</td><td>DS6A-406</td><td>DS6A-406</td></tr>
+                <tr><td>Friday</td><td>DS6A-276</td><td>DS6A-276</td><td class="tt-break">Short break</td><td>DS6A-272</td><td class="tt-break">Lunch</td><td>DS6A-274 (Lab)</td><td>DS6A-274 (Lab)</td><td>DS6A-208</td><td>DS6A-208</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tt-wrapper" tabindex="0">
+            <table class="tt-table" aria-label="M.Tech. (Dual Degree) Artificial Intelligence and Data Science, Semester IV courses">
+              <thead><tr><th>Code</th><th>Title</th><th>Credits (L-T-P)</th><th>Faculty</th></tr></thead>
+              <tbody>
+                <tr class="tt-sub"><td colspan="4">Core courses</td></tr>
+                <tr><td>DS6A-274</td><td>Python Programming</td><td>4 (3-0-2)</td><td>VH · Dr. Vandit Hedau</td></tr>
+                <tr><td>DS6A-272</td><td>Discrete Structures</td><td>4 (3-1-0)</td><td>AB · Dr. Abhilasha Bhagwat</td></tr>
+                <tr><td>DS6A-423</td><td>Operating System</td><td>4 (3-0-2)</td><td>RS · Ms. Riya Sadawana</td></tr>
+                <tr><td>DS6A-208</td><td>Sampling Theory and Applications</td><td>3 (2-1-0)</td><td>PM · Dr. Priyanka Malviya</td></tr>
+                <tr><td>DS6A-210</td><td>Automata Theory</td><td>3 (2-0-2)</td><td>RV · Ms. Ritika Verma</td></tr>
+                <tr><td>DS6A-276</td><td>Database Management Systems</td><td>3 (3-0-0)</td><td>KS · Ms. Kakul Sharma</td></tr>
+                <tr class="tt-sub"><td colspan="4">Electives</td></tr>
+                <tr><td>DS6A-224</td><td>Optimization Algorithms and Techniques</td><td>3 (2-1-0)</td><td>SK · Dr. Sanjay Khatwani</td></tr>
+                <tr><td>DS6A-406</td><td>Hadoop</td><td>3 (2-1-0)</td><td>FK · Ms. Farheen Khan</td></tr>
+                <tr class="tt-sub"><td colspan="4">Project / Viva</td></tr>
+                <tr><td>DS6A-252</td><td>Comprehensive Viva</td><td>4</td><td>—</td></tr>
+                <tr class="tt-sub"><td colspan="2">Total credits</td><td colspan="2">28</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="tt-semester" data-course="aids" data-sem="VI">
+          <h4>Semester VI</h4>
+          <p class="tt-info">Room B003 &nbsp;|&nbsp; Effective 18 December 2026 &nbsp;|&nbsp; Class teacher: Mr. Rajat Yadav · 9826705696</p>
+          <div class="tt-wrapper" tabindex="0">
+            <table class="tt-table tt-week" aria-label="M.Tech. (Dual Degree) Artificial Intelligence and Data Science, Semester VI schedule">
+              <thead><tr><th>Day</th><th>9:00–10:00</th><th>10:00–11:00</th><th>11:00–12:00</th><th>12:00–1:00</th><th>1:00–2:00</th><th>2:00–3:00</th><th>3:00–4:00</th><th>4:00–5:00</th></tr></thead>
+              <tbody>
+                <tr><td>Monday</td><td>—</td><td>DS6A-211</td><td>DS6A-376</td><td>DS6A-242</td><td class="tt-break">Lunch</td><td>DS6A-310</td><td>DS6A-374</td><td>DS6A-374</td></tr>
+                <tr><td>Tuesday</td><td>—</td><td>DS6A-211</td><td>DS6A-376</td><td>DS6A-242</td><td class="tt-break">Lunch</td><td>DS6A-310</td><td>DS6A-374 (Lab)</td><td>DS6A-374 (Lab)</td></tr>
+                <tr><td>Wednesday</td><td>—</td><td>DS6A-211</td><td>DS6A-376</td><td>DS6A-242 (Lab)</td><td>DS6A-242 (Lab)</td><td class="tt-break">Lunch</td><td>DS6A-374</td><td>DS64-541 / DS6A-407</td></tr>
+                <tr><td>Thursday</td><td>—</td><td>DS6A-211</td><td>DS6A-376</td><td>DS6A-310 (Lab)</td><td>DS6A-310 (Lab)</td><td class="tt-break">Lunch</td><td>DS64-541 (Lab) / DS6A-407</td><td>DS64-541 (Lab) / DS6A-407</td></tr>
+                <tr><td>Friday</td><td>—</td><td>—</td><td>—</td><td>DS6A-242</td><td class="tt-break">Lunch</td><td>DS6A-310</td><td>DS64-541 / DS6A-407</td><td>DS64-541 / DS6A-407</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tt-wrapper" tabindex="0">
+            <table class="tt-table" aria-label="M.Tech. (Dual Degree) Artificial Intelligence and Data Science, Semester VI courses">
+              <thead><tr><th>Code</th><th>Title</th><th>Credits (L-T-P)</th><th>Faculty</th></tr></thead>
+              <tbody>
+                <tr class="tt-sub"><td colspan="4">Core courses</td></tr>
+                <tr><td>DS6A-211</td><td>Design and Analysis of Algorithms</td><td>4 (3-1-0)</td><td>RV · Ms. Ritika Verma</td></tr>
+                <tr><td>DS6A-374</td><td>R Programming</td><td>4 (3-0-2)</td><td>MK · Dr. Makhan Kumbhkar</td></tr>
+                <tr><td>DS6A-376</td><td>Linear Algebra</td><td>4 (3-1-0)</td><td>PP · Ms. Pallavi Pandey</td></tr>
+                <tr><td>DS6A-310</td><td>NoSQL Databases</td><td>4 (3-0-2)</td><td>KS · Mr. Kapil Sharma</td></tr>
+                <tr><td>DS6A-242</td><td>Ethics in AI</td><td>4 (3-0-2)</td><td>SS · Dr. Smita Shandilya</td></tr>
+                <tr class="tt-sub"><td colspan="4">Electives</td></tr>
+                <tr><td>DS6A-407</td><td>Scala Programming</td><td>4 (3-1-0)</td><td>MK · Dr. Makhan Kumbhkar</td></tr>
+                <tr><td>DS64-541</td><td>Web Technology</td><td>4 (3-0-2)</td><td>RV · Ms. Ritika Verma</td></tr>
+                <tr class="tt-sub"><td colspan="4">Project / Viva</td></tr>
+                <tr><td>DS6A-342</td><td>Comprehensive Viva-Voce</td><td>4</td><td>—</td></tr>
+                <tr class="tt-sub"><td colspan="2">Total credits</td><td colspan="2">28</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="tt-semester" data-course="aids" data-sem="VIII">
+          <h4>Semester VIII</h4>
+          <p class="tt-info">Room A204 &nbsp;|&nbsp; Effective 18 December 2026 &nbsp;|&nbsp; Class teacher: Dr. Harsh Ramgir · 9826048885</p>
+          <div class="tt-wrapper" tabindex="0">
+            <table class="tt-table tt-week" aria-label="M.Tech. (Dual Degree) Artificial Intelligence and Data Science, Semester VIII schedule">
+              <thead><tr><th>Day</th><th>9:00–10:00</th><th>10:00–11:00</th><th>11:00–12:00</th><th>12:00–1:00</th><th>1:00–2:00</th><th>2:00–3:00</th><th>3:00–4:00</th><th>4:00–5:00</th></tr></thead>
+              <tbody>
+                <tr><td>Monday</td><td>DS6A-472 (Lab)</td><td>DS6A-472 (Lab)</td><td>DS6A-509</td><td>DS6A-509</td><td class="tt-break">Lunch</td><td>DS6A-474</td><td>DS6A-474</td><td>—</td></tr>
+                <tr><td>Tuesday</td><td>DS6A-507</td><td>DS6A-507</td><td>DS6A-409</td><td>DS6A-409</td><td class="tt-break">Lunch</td><td>DS6A-422</td><td>DS6A-422 / DS6A-476</td><td>—</td></tr>
+                <tr><td>Wednesday</td><td>DS6A-422</td><td>—</td><td>DS6A-409</td><td>DS6A-409</td><td class="tt-break">Lunch</td><td>DS6A-722</td><td>DS6A-422 / DS6A-476</td><td>DS6A-472</td></tr>
+                <tr><td>Thursday</td><td>DS6A-507</td><td>DS6A-507</td><td>DS6A-509</td><td>DS6A-509</td><td class="tt-break">Lunch</td><td>DS6A-722</td><td>DS6A-422 / DS6A-476</td><td>DS6A-474</td></tr>
+                <tr><td>Friday</td><td>DS6A-474 (Lab)</td><td>DS6A-474 (Lab)</td><td>DS6A-722</td><td>DS6A-722</td><td class="tt-break">Lunch</td><td>DS6A-472</td><td>DS6A-472</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tt-wrapper" tabindex="0">
+            <table class="tt-table" aria-label="M.Tech. (Dual Degree) Artificial Intelligence and Data Science, Semester VIII courses">
+              <thead><tr><th>Code</th><th>Title</th><th>Credits (L-T-P)</th><th>Faculty</th></tr></thead>
+              <tbody>
+                <tr class="tt-sub"><td colspan="4">Core courses</td></tr>
+                <tr><td>DS6A-507</td><td>Data Security</td><td>4 (3-1-0)</td><td>RY · Mr. Rajat Yadav</td></tr>
+                <tr><td>DS6A-722</td><td>Data Privacy &amp; Resilience</td><td>4 (3-1-0)</td><td>SKS · Dr. Shishir Kumar Shandilya</td></tr>
+                <tr><td>DS6A-409</td><td>Decision Analysis</td><td>4 (3-1-0)</td><td>MM · Ms. Manisha Malviya</td></tr>
+                <tr><td>DS6A-509</td><td>Blockchain Technology</td><td>4 (3-1-0)</td><td>SKS · Dr. Shishir Kumar Shandilya</td></tr>
+                <tr><td>DS6A-472</td><td>Deep Learning</td><td>4 (3-0-2)</td><td>GA · Ms. Garima Agrawal</td></tr>
+                <tr><td>DS6A-474</td><td>Advanced Python</td><td>4 (2-1-2)</td><td>GA · Ms. Garima Agrawal</td></tr>
+                <tr class="tt-sub"><td colspan="4">Electives (choose one)</td></tr>
+                <tr><td>DS6A-476</td><td>Hadoop</td><td>3 (2-1-0)</td><td>NKB · Mr. Nand Kishor Buwade</td></tr>
+                <tr><td>DS6A-422</td><td>Modelling and Simulation</td><td>4 (3-1-0)</td><td>AG · Dr. Ashok Gupta</td></tr>
+                <tr class="tt-sub"><td colspan="4">Project / Viva</td></tr>
+                <tr><td>DS6A-452</td><td>Comprehensive Viva-Voce</td><td>4</td><td>—</td></tr>
+                <tr class="tt-sub"><td colspan="2">Total credits</td><td colspan="2">32</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <section class="tt-section">
+        <h3>MBA (Business Analytics)</h3>
+        <div class="tt-semester" data-course="mba" data-sem="II">
+          <h4>Semester II</h4>
+          <p class="tt-info">Room B011 &nbsp;|&nbsp; Effective 1 January 2027 &nbsp;|&nbsp; Class teacher: Mr. Kapil Sharma · 8871463595</p>
+          <div class="tt-wrapper" tabindex="0">
+            <table class="tt-table tt-week" aria-label="MBA (Business Analytics), Semester II schedule">
+              <thead><tr><th>Day</th><th>9:00–10:00</th><th>10:00–11:00</th><th>11:00–11:15</th><th>11:15–12:15</th><th>12:15–1:15</th><th>1:15–2:00</th><th>2:00–3:00</th><th>3:00–4:00</th></tr></thead>
+              <tbody>
+                <tr><td>Monday</td><td>DS5A-502</td><td>DS5A-621 / DS5A-571</td><td class="tt-break">Short break</td><td>DS5A-573</td><td>DS5A-573</td><td class="tt-break">Lunch</td><td>DS5A-510</td><td>DS5A-502</td></tr>
+                <tr><td>Tuesday</td><td>DS5A-504</td><td>DS5A-504</td><td class="tt-break">Short break</td><td>DS5A-542</td><td>DS5A-510</td><td class="tt-break">Lunch</td><td>DS5A-603</td><td>DS5A-502</td></tr>
+                <tr><td>Wednesday</td><td>DS5A-506</td><td>DS5A-573</td><td class="tt-break">Short break</td><td>DS5A-542</td><td>DS5A-510</td><td class="tt-break">Lunch</td><td>DS5A-603</td><td>DS5A-621 / DS5A-571</td></tr>
+                <tr><td>Thursday</td><td>—</td><td>DS5A-504</td><td class="tt-break">Short break</td><td>DS5A-542 (Lab)</td><td>DS5A-542 (Lab)</td><td class="tt-break">Lunch</td><td>DS5A-506</td><td>—</td></tr>
+                <tr><td>Friday</td><td>DS5A-506 (Lab)</td><td>DS5A-506 (Lab)</td><td class="tt-break">Short break</td><td>DS5A-603 (Lab)</td><td>DS5A-603 (Lab)</td><td class="tt-break">Lunch</td><td colspan="2">DS5A-621 (Lab) / DS5A-571 (Lab)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tt-wrapper" tabindex="0">
+            <table class="tt-table" aria-label="MBA (Business Analytics), Semester II courses">
+              <thead><tr><th>Code</th><th>Title</th><th>Credits (L-T-P)</th><th>Faculty</th></tr></thead>
+              <tbody>
+                <tr class="tt-sub"><td colspan="4">Core courses</td></tr>
+                <tr><td>DS5A-573</td><td>Decision Analysis</td><td>3 (2-1-0)</td><td>MM · Ms. Manisha Malviya</td></tr>
+                <tr><td>DS5A-603</td><td>Machine Learning</td><td>3 (2-0-2)</td><td>VH · Dr. Vandit Hedau</td></tr>
+                <tr><td>DS5A-510</td><td>Supply Chain Management</td><td>3 (2-1-0)</td><td>VH · Dr. Vandit Hedau</td></tr>
+                <tr><td>DS5A-542</td><td>Digital Marketing</td><td>3 (2-0-2)</td><td>SS · Dr. Smita Shandilya</td></tr>
+                <tr><td>DS5A-504</td><td>Operations Research</td><td>3 (2-1-0)</td><td>HG · Dr. Harshita Gupta</td></tr>
+                <tr><td>DS5A-502</td><td>Organisational Behaviour</td><td>3 (2-1-0)</td><td>RS · Ms. Riya Sadawana</td></tr>
+                <tr><td>DS5A-506</td><td>Data Mining &amp; Data Warehousing</td><td>3 (2-0-2)</td><td>RY · Mr. Rajat Yadav</td></tr>
+                <tr class="tt-sub"><td colspan="4">Electives (choose one)</td></tr>
+                <tr><td>DS5A-621</td><td>Marketing Analytics</td><td>3 (2-0-2)</td><td>RS · Ms. Riya Sadawana</td></tr>
+                <tr><td>DS5A-571</td><td>Fundamentals of Algorithms</td><td>3 (2-0-2)</td><td>MA · Ms. Meenal Agrawal</td></tr>
+                <tr class="tt-sub"><td colspan="4">Project / Viva</td></tr>
+                <tr><td>DS5A-552</td><td>Comprehensive Viva-Voce</td><td>4</td><td>—</td></tr>
+                <tr class="tt-sub"><td colspan="2">Total credits</td><td colspan="2">28</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <section class="tt-section">
+        <h3>M.Sc. (Data Science &amp; Analytics)</h3>
+        <div class="tt-semester" data-course="msc" data-sem="II">
+          <h4>Semester II</h4>
+          <p class="tt-info">Room B009 &nbsp;|&nbsp; Effective 1 January 2027 &nbsp;|&nbsp; Class teacher: Dr. Ashok Gupta · 9639116124</p>
+          <div class="tt-wrapper" tabindex="0">
+            <table class="tt-table tt-week" aria-label="M.Sc. (Data Science &amp; Analytics), Semester II schedule">
+              <thead><tr><th>Day</th><th>9:00–10:00</th><th>10:00–11:00</th><th>11:00–11:15</th><th>11:15–12:15</th><th>12:15–1:15</th><th>1:15–2:00</th><th>2:00–3:00</th><th>3:00–4:00</th></tr></thead>
+              <tbody>
+                <tr><td>Monday</td><td>DS5B-502</td><td>DS5B-502</td><td class="tt-break">Short break</td><td>DS5B-506 (Lab)</td><td>DS5B-506 (Lab)</td><td class="tt-break">Lunch</td><td>DS5B-722</td><td>—</td></tr>
+                <tr><td>Tuesday</td><td>DS5B-510 / DS5B-524</td><td>DS5B-504</td><td class="tt-break">Short break</td><td>DS5B-506</td><td>DS5B-722</td><td class="tt-break">Lunch</td><td>DS5B-512</td><td>DS5B-512</td></tr>
+                <tr><td>Wednesday</td><td>DS5B-510 (Lab) / DS5B-524</td><td>DS5B-510 (Lab) / DS5B-524</td><td class="tt-break">Short break</td><td>DS5B-506</td><td>DS5B-722</td><td class="tt-break">Lunch</td><td>DS5B-510</td><td>DS5B-512</td></tr>
+                <tr><td>Thursday</td><td>DS5B-502</td><td>DS5B-522</td><td class="tt-break">Short break</td><td colspan="2">DS5B-522</td><td class="tt-break">Lunch</td><td colspan="2">DS5B-512 (Lab)</td></tr>
+                <tr><td>Friday</td><td>DS5B-502</td><td>DS5B-504 (Lab)</td><td class="tt-break">Short break</td><td>DS5B-504 (Lab)</td><td>DS5B-522</td><td class="tt-break">Lunch</td><td>DS5B-504</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tt-wrapper" tabindex="0">
+            <table class="tt-table" aria-label="M.Sc. (Data Science &amp; Analytics), Semester II courses">
+              <thead><tr><th>Code</th><th>Title</th><th>Credits (L-T-P)</th><th>Faculty</th></tr></thead>
+              <tbody>
+                <tr class="tt-sub"><td colspan="4">Core courses</td></tr>
+                <tr><td>DS5B-504</td><td>Data Mining and Data Warehousing</td><td>3 (2-0-2)</td><td>PP · Mr. Praphull Pandey</td></tr>
+                <tr><td>DS5B-506</td><td>Machine Learning</td><td>3 (2-0-2)</td><td>VH · Dr. Vandit Hedau</td></tr>
+                <tr><td>DS5B-722</td><td>Data Privacy &amp; Resilience</td><td>3 (2-1-0)</td><td>SKS · Dr. Shishir Kumar Shandilya</td></tr>
+                <tr><td>DS5B-522</td><td>Decision Analysis</td><td>4 (3-1-0)</td><td>MM · Ms. Manisha Malviya</td></tr>
+                <tr><td>DS5B-502</td><td>Operations Research</td><td>4 (3-1-0)</td><td>HG · Dr. Harshita Gupta</td></tr>
+                <tr><td>DS5B-512</td><td>Big Data Technologies</td><td>4 (3-0-2)</td><td>GA · Ms. Garima Agrawal</td></tr>
+                <tr class="tt-sub"><td colspan="4">Electives (choose one)</td></tr>
+                <tr><td>DS5B-510</td><td>Statistical Programming in R</td><td>3 (2-0-2)</td><td>KS · Mr. Kapil Sharma</td></tr>
+                <tr><td>DS5B-524</td><td>Cloud Computing</td><td>3 (2-1-0)</td><td>KP · Mr. Khushi Patidar</td></tr>
+                <tr class="tt-sub"><td colspan="4">Project / Viva</td></tr>
+                <tr><td>DS5B-552</td><td>Comprehensive Viva-Voce</td><td>4</td><td>—</td></tr>
+                <tr class="tt-sub"><td colspan="2">Total credits</td><td colspan="2">28</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <section class="tt-section">
+        <h3>M.Tech. (Data Science / Big Data Analytics)</h3>
+        <div class="tt-semester" data-course="ds" data-sem="II">
+          <h4>Semester II</h4>
+          <p class="tt-info">Room B004 &nbsp;|&nbsp; Effective 1 January 2027 &nbsp;|&nbsp; Class teacher: Mr. Ayan Shah · 8889873684</p>
+          <div class="tt-wrapper" tabindex="0">
+            <table class="tt-table tt-week" aria-label="M.Tech. (Data Science / Big Data Analytics), Semester II schedule">
+              <thead><tr><th>Day</th><th>9:00–10:00</th><th>10:00–11:00</th><th>11:00–12:00</th><th>12:00–1:00</th><th>1:00–2:00</th><th>2:00–3:00</th><th>3:00–4:00</th><th>4:00–5:00</th></tr></thead>
+              <tbody>
+                <tr><td>Monday</td><td>DS7A-712</td><td>DS7A-710</td><td>DS7A-710</td><td>DS7A-706</td><td class="tt-break">Lunch</td><td>DS7A-721 / DS7A-723</td><td>DS7A-775</td><td>DS7A-708</td></tr>
+                <tr><td>Tuesday</td><td>DS7A-712</td><td>DS7A-702</td><td>DS7A-509</td><td>DS7A-706</td><td class="tt-break">Lunch</td><td>DS7A-509</td><td>DS7A-775</td><td>DS7A-708</td></tr>
+                <tr><td>Wednesday</td><td>DS7A-712 (Lab)</td><td>DS7A-702</td><td>DS7A-509</td><td>DS7A-706</td><td class="tt-break">Lunch</td><td>DS7A-702</td><td colspan="2">DS7A-721 (Lab) / DS7A-723</td></tr>
+                <tr><td>Thursday</td><td>DS7A-712 (Lab)</td><td colspan="2">DS7A-710 (Lab)</td><td>DS7A-702</td><td class="tt-break">Lunch</td><td>DS7A-721 / DS7A-723</td><td>DS7A-708</td><td>—</td></tr>
+                <tr><td>Friday</td><td>DS7A-775</td><td>DS7A-775</td><td colspan="2">DS7A-706 (Lab)</td><td class="tt-break">Lunch</td><td>DS7A-509</td><td>—</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tt-wrapper" tabindex="0">
+            <table class="tt-table" aria-label="M.Tech. (Data Science / Big Data Analytics), Semester II courses">
+              <thead><tr><th>Code</th><th>Title</th><th>Credits (L-T-P)</th><th>Faculty</th></tr></thead>
+              <tbody>
+                <tr class="tt-sub"><td colspan="4">Core courses</td></tr>
+                <tr><td>DS7A-702</td><td>Operations Research</td><td>4 (3-1-0)</td><td>AG · Dr. Ashok Gupta</td></tr>
+                <tr><td>DS7A-775</td><td>Data Mining and Data Warehousing</td><td>4 (3-1-0)</td><td>AS · Mr. Ayan Shah</td></tr>
+                <tr><td>DS7A-706</td><td>Big Data Technologies</td><td>4 (3-0-2)</td><td>RY · Mr. Rajat Yadav</td></tr>
+                <tr><td>DS7A-708</td><td>Linear Algebra &amp; Advanced Calculus</td><td>3 (2-1-0)</td><td>PP · Ms. Pallavi Pandey</td></tr>
+                <tr><td>DS7A-710</td><td>Data Visualization</td><td>3 (2-0-2)</td><td>KS · Mr. Kapil Sharma</td></tr>
+                <tr><td>DS7A-712</td><td>Deep Learning</td><td>3 (2-0-2)</td><td>DP · Ms. Deepali Panwar</td></tr>
+                <tr><td>DS7A-509</td><td>High Performance Computing</td><td>4 (3-1-0)</td><td>SKS · Dr. Shishir Kumar Shandilya</td></tr>
+                <tr class="tt-sub"><td colspan="4">Electives</td></tr>
+                <tr><td>DS7A-721</td><td>Cloud Computing</td><td>3 (2-0-2)</td><td>AS · Mr. Ayan Shah</td></tr>
+                <tr><td>DS7A-723</td><td>Statistical Programming in R</td><td>3 (2-0-2)</td><td>PM · Dr. Priyanka Malviya</td></tr>
+                <tr class="tt-sub"><td colspan="4">Project / Viva</td></tr>
+                <tr><td>—</td><td>Comprehensive Viva</td><td>4</td><td>—</td></tr>
+                <tr class="tt-sub"><td colspan="2">Total credits</td><td colspan="2">32</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <section class="tt-section">
+        <h3>M.Tech. (Data Science) — Weekend</h3>
+        <div class="tt-semester" data-course="weekend" data-sem="II">
+          <h4>Semester II</h4>
+          <p class="tt-info">Room B002 &nbsp;|&nbsp; Effective 1 January 2027 &nbsp;|&nbsp; Class teacher: Dr. Abhilasha Bhagwat · 9425061828</p>
+          <div class="tt-wrapper" tabindex="0">
+            <table class="tt-table tt-week" aria-label="M.Tech. (Data Science) — Weekend, Semester II schedule">
+              <thead><tr><th>Day</th><th>9:00–10:00</th><th>10:00–11:00</th><th>11:00–12:00</th><th>12:00–1:00</th><th>1:00–1:30</th><th>1:30–2:30</th><th>2:30–3:30</th><th>3:30–4:30</th><th>4:30–5:30</th><th>5:30–6:30</th></tr></thead>
+              <tbody>
+                <tr><td>Saturday</td><td>DS7E-702</td><td>DS7E-702</td><td>DS7E-704</td><td>DS7E-704</td><td class="tt-break">Break</td><td>DS7E-771</td><td>DS7E-771</td><td colspan="3">DS7E-742</td></tr>
+                <tr><td>Sunday</td><td>DS7E-702</td><td>DS7E-702</td><td>DS7E-771 (Lab)</td><td>DS7E-771 (Lab)</td><td class="tt-break">Break</td><td>DS7E-704 (Lab)</td><td>DS7E-704 (Lab)</td><td colspan="3">DS7E-742</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tt-wrapper" tabindex="0">
+            <table class="tt-table" aria-label="M.Tech. (Data Science) — Weekend, Semester II courses">
+              <thead><tr><th>Code</th><th>Title</th><th>Credits (L-T-P)</th><th>Faculty</th></tr></thead>
+              <tbody>
+                <tr class="tt-sub"><td colspan="4">Core courses</td></tr>
+                <tr><td>DS7E-702</td><td>Data Mining and Data Warehousing</td><td>4 (3-1-0)</td><td>MP · Dr. Mahesh Patidar</td></tr>
+                <tr><td>DS7E-704</td><td>Statistical Programming in R</td><td>3 (2-0-2)</td><td>JK · Dr. Jalaj Katare</td></tr>
+                <tr><td>DS7E-771</td><td>NoSQL</td><td>3 (2-0-2)</td><td>NKB · Mr. Nand Kishor Buwade</td></tr>
+                <tr class="tt-sub"><td colspan="4">Electives</td></tr>
+                <tr><td>DS7E-723</td><td>Multivariate Analysis</td><td>4 (3-1-0)</td><td>—</td></tr>
+                <tr><td><a href="https://nptel.ac.in/courses/106105848">NPTEL</a></td><td>Pattern Recognition &amp; Its Application</td><td>4 (3-1-0)</td><td>—</td></tr>
+                <tr class="tt-sub"><td colspan="4">Project / Viva</td></tr>
+                <tr><td>DS7E-742</td><td>Minor Project II</td><td>6</td><td>MP/HR · Dr. Mahesh Patidar / Dr. Harsh Ramgir</td></tr>
+                <tr><td>—</td><td>Comprehensive Viva</td><td>4</td><td>—</td></tr>
+                <tr class="tt-sub"><td colspan="2">Total credits</td><td colspan="2">24</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <section class="tt-section">
+        <h3>M.Tech. (Data Science) — Executive</h3>
+        <div class="tt-semester" data-course="exec" data-sem="IV">
+          <h4>Semester IV</h4>
+          <p class="tt-info">Room B003 &nbsp;|&nbsp; Effective 1 January 2027 &nbsp;|&nbsp; Class teacher: Dr. Abhilasha Bhagwat · 9425061828</p>
+          <div class="tt-wrapper" tabindex="0">
+            <table class="tt-table tt-week" aria-label="M.Tech. (Data Science) — Executive, Semester IV schedule">
+              <thead><tr><th>Day</th><th>9:00–10:00</th><th>10:00–11:00</th><th>11:00–12:00</th><th>12:00–1:00</th><th>1:00–1:30</th><th>1:30–2:30</th><th>2:30–3:30</th><th>3:30–4:30</th><th>4:30–5:30</th><th>5:30–6:30</th><th>6:30–7:30</th></tr></thead>
+              <tbody>
+                <tr><td>Saturday</td><td>DS7E-804</td><td>DS7E-804</td><td>DS7E-822</td><td>DS7E-822</td><td class="tt-break">Lunch</td><td>DS7E-802</td><td colspan="2">DS7E-802 (Lab)</td><td colspan="3">DS7E-842</td></tr>
+                <tr><td>Sunday</td><td>DS7E-822</td><td>DS7E-822</td><td>DS7E-802</td><td>DS7E-802</td><td class="tt-break">Lunch</td><td>DS7E-804 (Lab)</td><td>DS7E-804 (Lab)</td><td colspan="3">DS7E-842</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tt-wrapper" tabindex="0">
+            <table class="tt-table" aria-label="M.Tech. (Data Science) — Executive, Semester IV courses">
+              <thead><tr><th>Code</th><th>Title</th><th>Credits (L-T-P)</th><th>Faculty</th></tr></thead>
+              <tbody>
+                <tr class="tt-sub"><td colspan="4">Core courses</td></tr>
+                <tr><td>DS7E-802</td><td>Big Data Technologies</td><td>4 (3-0-2)</td><td>MP · Dr. Mahesh Patidar</td></tr>
+                <tr><td>DS7E-804</td><td>Deep Learning</td><td>3 (2-0-2)</td><td>NKB · Mr. Nand Kishor Buwade</td></tr>
+                <tr><td>DS7E-822</td><td>Forecasting Methods</td><td>4 (3-1-0)</td><td>HR · Dr. Harsh Ramgir</td></tr>
+                <tr class="tt-sub"><td colspan="4">Electives</td></tr>
+                <tr><td>DS7E-824</td><td>Technical Communication</td><td>4 (3-1-0)</td><td>—</td></tr>
+                <tr><td><a href="https://nptel.ac.in/courses/106101237">NPTEL</a></td><td>Introduction to Game Theory &amp; Mechanism Design</td><td>3 (2-1-0)</td><td>—</td></tr>
+                <tr class="tt-sub"><td colspan="4">Project / Viva</td></tr>
+                <tr><td>DS7E-842</td><td>Minor Project IV</td><td>6</td><td>MP/HR · Dr. Mahesh Patidar / Dr. Harsh Ramgir</td></tr>
+                <tr><td>—</td><td>Comprehensive Viva</td><td>4</td><td>—</td></tr>
+                <tr class="tt-sub"><td colspan="2">Total credits</td><td colspan="2">24</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
     </div>
-
-    <div class="tt-semester" data-course="aids" data-sem="III">
-        <h4>III Semester</h4>
-        <p class="tt-info">Room No.: B-002 &nbsp;|&nbsp; w.e.f. 20/07/2026</p>
-        <div class="tt-wrapper">
-            <table class="tt-table">
-                <thead>
-                    <tr><th>Day</th><th>9:00-10:00</th><th>10:00-11:00</th><th>11:00-12:00</th><th>12:00-1:00</th><th>1:00-2:00</th><th>2:00-3:00</th><th>3:00-4:00</th></tr>
-                </thead>
-                <tbody>
-                    <tr><td>Monday</td><td>DS6A-203</td><td>DS6A-206</td><td>DS6A-202</td><td rowspan="5" class="tt-break">BREAK</td><td>DS6A-205</td><td>DS6A-204(Lab)</td><td>DS6A-204(Lab)</td></tr>
-                    <tr><td>Tuesday</td><td>DS6A-203</td><td>DS6A-206</td><td>DS6A-202</td><td>DS6A-205</td><td>DS6A-202</td><td></td></tr>
-                    <tr><td>Wednesday</td><td>DS6A-203</td><td></td><td>DS6A-202</td><td>DS6A-205</td><td>DS6A-204</td><td></td></tr>
-                    <tr><td>Thursday</td><td>DS6A-201</td><td>DS6A-201(Lab)</td><td>DS6A-201(Lab)</td><td>DS6A-204</td><td>DS6A-204</td><td></td></tr>
-                    <tr><td>Friday</td><td>DS6A-201</td><td>DS6A-201</td><td>DS6A-206</td><td>DS6A-206(Lab)</td><td>DS6A-206(Lab)</td><td></td></tr>
-                </tbody>
-            </table>
-        </div>
-        <div class="tt-wrapper">
-            <table class="tt-table">
-                <thead>
-                    <tr><th>Code</th><th>Title</th><th>Credits (L-T-P)</th><th>Faculty</th><th>Contact No.</th><th>Email</th></tr>
-                </thead>
-                <tbody>
-                    <tr class="tt-sub"><td colspan="6">CORE COURSES</td></tr>
-                    <tr><td>DS6A-201</td><td>Design and Analysis of Algorithm</td><td>4 (3-0-2)</td><td>Ms. Ritika Verma</td><td>9399064826</td><td>ritikaverma2101@gmail.com</td></tr>
-                    <tr><td>DS6A-202</td><td>Probability Distributions</td><td>4 (4-0-0)</td><td>Simran Prajapati</td><td>9713603972</td><td>prajapatisimr@gmail.com</td></tr>
-                    <tr><td>DS6A-203</td><td>Computer Architecture</td><td>3 (2-1-0)</td><td>Ms. Alfia Bagwala</td><td>98278 07831</td><td>alfianaseem@gmail.com</td></tr>
-                    <tr><td>DS6A-204</td><td>Numerical Methods / Engineering Economics</td><td>3 (3-0-2)</td><td>Ms. Pallavi Pandey</td><td>6263852053</td><td>pandeypallavi505@gmail.com</td></tr>
-                    <tr><td>DS6A-205</td><td>Communication Skills</td><td>3 (3-0-0)</td><td>Dr. Meenu Kumar</td><td>9630272025</td><td></td></tr>
-                    <tr><td>DS6A-206</td><td>Object Oriented Programming</td><td>4 (3-0-2)</td><td>Ms. Khushi Patidar</td><td>9343398724</td><td>khushipatidar293@gmail.com</td></tr>
-                    <tr class="tt-sub"><td colspan="6">COMPREHENSIVE VIVA-VOCE</td></tr>
-                    <tr><td></td><td>Comprehensive Viva-Voce</td><td>4</td><td></td><td></td><td></td></tr>
-                </tbody>
-            </table>
-        </div>
-        <p><strong>Class Teacher:</strong> Ms. Ritika Verma (9399064826)</p>
-        <p><strong>Class Representatives:</strong></p>
-        <ul>
-            <li>Lakshya Malviya - 8629964173</li>
-            <li>Vedant Khare - 91790 94000</li>
-            <li>Yash Sanchar - 9111352963</li>
-        </ul>
-    </div>
-
-    <div class="tt-semester" data-course="aids" data-sem="V">
-        <h4>V Semester</h4>
-        <p class="tt-info">Room No.: B-003 &nbsp;|&nbsp; w.e.f. 20/07/2026</p>
-        <div class="tt-wrapper">
-            <table class="tt-table">
-                <thead>
-                    <tr><th>Day</th><th>9:00-10:00</th><th>10:00-11:00</th><th>11:00-12:00</th><th>12:00-12:30</th><th>12:30-1:30</th><th>1:30-2:30</th><th>2:30-3:30</th><th>3:30-4:30</th></tr>
-                </thead>
-                <tbody>
-                    <tr><td>Monday</td><td>DS6A-306(Lab)</td><td>DS6A-306(Lab)</td><td>DS6A-305</td><td rowspan="5" class="tt-break">LUNCH</td><td></td><td>DS6A-305</td><td>DS6A-301</td><td></td></tr>
-                    <tr><td>Tuesday</td><td>DS6A-306</td><td>DS6A-306</td><td>DS6A-305</td><td>DS6A-303</td><td>DS6A-301</td><td>DS6A-303(Lab)</td><td>DS6A-303(Lab)</td></tr>
-                    <tr><td>Wednesday</td><td>DS6A-302</td><td>DS6A-304</td><td>DS6A-305</td><td></td><td>DS6A-301(Lab)</td><td>DS6A-301(Lab)</td><td>DS6A-303</td></tr>
-                    <tr><td>Thursday</td><td>DS6A-302</td><td>DS6A-304</td><td>DS6A-306</td><td>DS6A-304</td><td></td><td></td><td>DS6A-303</td></tr>
-                    <tr><td>Friday</td><td>DS6A-302(Lab)</td><td>DS6A-302(Lab)</td><td>DS6A-302</td><td>DS6A-304</td><td></td><td>DS6A-301</td><td></td></tr>
-                </tbody>
-            </table>
-        </div>
-        <div class="tt-wrapper">
-            <table class="tt-table">
-                <thead>
-                    <tr><th>Code</th><th>Title</th><th>Credits (L-T-P)</th><th>Faculty</th><th>Contact No.</th><th>Email</th></tr>
-                </thead>
-                <tbody>
-                    <tr class="tt-sub"><td colspan="6">CORE COURSES</td></tr>
-                    <tr><td>DS6A-301</td><td>Datamining and Data Warehouse</td><td>4 (3-0-2)</td><td>Mr. Rajat Yadav</td><td>9826705696</td><td>rajatyadav25009@gmail.com</td></tr>
-                    <tr><td>DS6A-302</td><td>Java Programming</td><td>4 (3-0-2)</td><td>Mr. Amit Nashikkar</td><td>9826550874</td><td></td></tr>
-                    <tr><td>DS6A-303</td><td>Data Engineering</td><td>4 (3-1-2)</td><td>Mr. Ayan Shah</td><td>8889873684</td><td>shahayan73684@gmail.com</td></tr>
-                    <tr><td>DS6A-304</td><td>Statistical Inference</td><td>4 (3-1-0)</td><td>Dr. Priyanka Malviya</td><td>94248 78532</td><td>sarsodiapriyanka@gmail.com</td></tr>
-                    <tr><td>DS6A-305</td><td>Soft Computing</td><td>4 (3-1-0)</td><td>Dr. Shishir Kumar Shandilya</td><td>9009972032</td><td>shishir.davv@gmail.com</td></tr>
-                    <tr class="tt-sub"><td colspan="6">ELECTIVE COURSES (ANY ONE)</td></tr>
-                    <tr><td>DS6A-306</td><td>Computer Networks</td><td>4 (3-0-2)</td><td>Mr. Surya Pratap</td><td>8889115933</td><td>palsurya15@gmail.com</td></tr>
-                    <tr class="tt-sub"><td colspan="6">COMPREHENSIVE VIVA-VOCE</td></tr>
-                    <tr><td>DS6A-252</td><td>Comprehensive Viva-Voce</td><td>4</td><td></td><td></td><td></td></tr>
-                </tbody>
-            </table>
-        </div>
-        <p><strong>Class Teacher:</strong> Mr. Rajat Yadav (9826705696)</p>
-        <p><strong>Class Representatives:</strong></p>
-        <ul>
-            <li>Akshita Mishra - 8982739658</li>
-            <li>Ali Asad - 8435204548</li>
-        </ul>
-    </div>
-
-    <div class="tt-semester" data-course="aids" data-sem="VII">
-        <h4>VII Semester</h4>
-        <p class="tt-info">Room No.: A-201 &nbsp;|&nbsp; w.e.f. 20/07/2026</p>
-        <div class="tt-wrapper">
-            <table class="tt-table">
-                <thead>
-                    <tr><th>Day</th><th>9:00-10:00</th><th>10:00-11:00</th><th>11:00-12:00</th><th>12:00-12:30</th><th>12:30-1:30</th><th>1:30-2:30</th></tr>
-                </thead>
-                <tbody>
-                    <tr><td>Monday</td><td>DS6A-404 : HR</td><td>DS6A-404 : HR</td><td>DS6A-401 : KP</td><td rowspan="6" class="tt-break">Break</td><td>DS6A-405 : SKS</td><td>DS6A-403 : GA</td></tr>
-                    <tr><td>Tuesday</td><td>DS6A-404 : HR</td><td>DS6A-404 : HR</td><td>DS6A-401 : KP</td><td>DS6A-405 : SKS</td><td>DS6A-406 : NB</td></tr>
-                    <tr><td>Wednesday</td><td>DS6A-406 : NB</td><td>DS6A-401 : KP(Lab)</td><td>DS6A-401 : KP(Lab)</td><td>DS6A-405 : SKS</td><td></td></tr>
-                    <tr><td>Thursday</td><td>DS6A-406 : NB</td><td>DS6A-406 : NB</td><td>DS6A-401 : KP</td><td>DS6A-403 : GA</td><td></td></tr>
-                    <tr><td>Friday</td><td>DS6A-406 : NB(Lab)</td><td>DS6A-406 : NB(Lab)</td><td>DS6A-403 : GA</td><td>DS6A-403 : GA(Lab)</td><td>DS6A-403 : GA(Lab)</td></tr>
-                    <tr><td>Saturday</td><td></td><td></td><td></td><td></td><td></td></tr>
-                </tbody>
-            </table>
-        </div>
-        <div class="tt-wrapper">
-            <table class="tt-table">
-                <thead>
-                    <tr><th>Code</th><th>Title</th><th>Credits (L-T-P)</th><th>Faculty</th><th>Contact No.</th><th>Email</th></tr>
-                </thead>
-                <tbody>
-                    <tr class="tt-sub"><td colspan="6">CORE COURSES</td></tr>
-                    <tr><td>DS6A-401</td><td>Data Visualization</td><td>4 (3-0-2)</td><td>KP : Ms. Khushi Patidar</td><td>9343398724</td><td>khushipatidar293@gmail.com</td></tr>
-                    <tr><td>DS6A-402</td><td>Big Data Computing</td><td>4 (4-0-0)</td><td>NPTEL</td><td></td><td></td></tr>
-                    <tr><td>DS6A-403</td><td>Cloud Computing</td><td>4 (3-0-2)</td><td>GA : Ms. Garima Agrawal</td><td>8989516924</td><td>agrawal.garima1996@gmail.com</td></tr>
-                    <tr><td>DS6A-404</td><td>Forecasting Methods</td><td>4 (3-1-0)</td><td>HR : Dr. Harsh Ramgir</td><td>9826048885</td><td></td></tr>
-                    <tr><td>DS6A-406</td><td>Machine Learning Using Python</td><td>4 (3-0-2)</td><td>NB : Mr. Nandkishor Buwade</td><td>9165841223</td><td>Nandkishorbuwade@gmail.com</td></tr>
-                    <tr class="tt-sub"><td colspan="6">ELECTIVE COURSES (ANY ONE)</td></tr>
-                    <tr><td>DS6A-405</td><td>Cryptography</td><td>3 (3-0-0)</td><td>SKS : Dr. Shishir Kumar Shandilya</td><td>9009972032</td><td></td></tr>
-                    <tr><td></td><td>Text Image Analytics</td><td></td><td>Not Opted</td><td></td><td></td></tr>
-                    <tr class="tt-sub"><td colspan="6">COMPREHENSIVE VIVA-VOCE</td></tr>
-                    <tr><td></td><td>Comprehensive Viva-Voce</td><td>4</td><td></td><td></td><td></td></tr>
-                </tbody>
-            </table>
-        </div>
-        <p><strong>Class Teacher:</strong> Ms. Khushi Patidar (9343398724)</p>
-        <p><strong>Class Representatives:</strong></p>
-        <ul>
-            <li>Suryansh Soni - 9977956579</li>
-            <li>Sanjana Rawal - 6268343557</li>
-            <li>Asit Wasnik - 8319151689</li>
-        </ul>
-    </div>
-
-    <div class="tt-semester" data-course="aids" data-sem="IX">
-        <h4>IX Semester</h4>
-        <p class="tt-info">Room No.: B-006 &nbsp;|&nbsp; w.e.f. 20/07/2026</p>
-        <div class="tt-wrapper">
-            <table class="tt-table">
-                <thead>
-                    <tr><th>Day</th><th>10:00-11:00</th><th>11:00-12:00</th><th>12:00-1:00</th><th>1:30-2:30</th><th>2:30-3:30</th></tr>
-                </thead>
-                <tbody>
-                    <tr><td>Monday</td><td>DS6A-501 AB(Lab)</td><td>DS6A-501 AB(Lab)</td><td>DS6A-503 GA</td><td>DS6A-509 JK(Lab)</td><td>DS6A-509 JK(Lab)</td></tr>
-                    <tr><td>Tuesday</td><td>DS6A-511</td><td>DS6A-501 AB</td><td>DS6A-511</td><td>DS6A-507 SKS</td><td>DS6A-509 JK</td></tr>
-                    <tr><td>Wednesday</td><td>DS6A-511</td><td>DS6A-501 AB</td><td>DS6A-503 GA</td><td>DS6A-507 SKS</td><td>DS6A-503 GA</td></tr>
-                    <tr><td>Thursday</td><td>DS6A-511</td><td>DS6A-507 SKS</td><td>DS6A-501 AB</td><td>DS6A-503 GA(Lab)</td><td>DS6A-503 GA(Lab)</td></tr>
-                    <tr><td>Friday</td><td></td><td>DS6A-507 SKS(Lab)</td><td>DS6A-507 SKS(Lab)</td><td>DS6A-509 JK</td><td>DS6A-509 JK</td></tr>
-                    <tr><td>Saturday</td><td></td><td></td><td></td><td></td><td></td></tr>
-                    <tr><td>Sunday</td><td></td><td></td><td></td><td></td><td></td></tr>
-                </tbody>
-            </table>
-        </div>
-        <div class="tt-wrapper">
-            <table class="tt-table">
-                <thead>
-                    <tr><th>Code</th><th>Title</th><th>Credits (L-T-P)</th><th>Faculty</th><th>Contact No.</th><th>Email</th></tr>
-                </thead>
-                <tbody>
-                    <tr class="tt-sub"><td colspan="6">CORE COURSES</td></tr>
-                    <tr><td>DS6A-501</td><td>Natural Language Processing</td><td>4 (3-0-2)</td><td>AB : Ms. Alfia Bagwala</td><td>98278 07831</td><td>alfianaseem@gmail.com</td></tr>
-                    <tr><td>DS6A-503</td><td>Agentic AI</td><td>4 (3-0-1)</td><td>GA : Ms. Garima Agrawal</td><td>8989516924</td><td>agrawal.garima1998@gmail.com</td></tr>
-                    <tr><td>DS6A-505</td><td>Artificial Intelligence: Foundations and Algorithms</td><td>4 (3-0-2)</td><td>NPTEL</td><td></td><td></td></tr>
-                    <tr><td>DS6A-507</td><td>High Performance Computing</td><td>4 (3-0-2)</td><td>SKS : Dr. Shishir Kumar Shandilya</td><td>9009972032</td><td>shishir.davv@gmail.com</td></tr>
-                    <tr><td>DS6A-509</td><td>Multivariate Analytics</td><td>4 (3-0-2)</td><td>JK : Dr. Jalaj Katare</td><td>9893204536</td><td>dr.jalajkatare@gmail.com</td></tr>
-                    <tr><td>DS6A-511</td><td>Project Report Writing</td><td>3 (3-0-0)</td><td></td><td></td><td></td></tr>
-                    <tr><td>DS6A-513</td><td>Minor Project</td><td>6</td><td></td><td></td><td></td></tr>
-                    <tr class="tt-sub"><td colspan="6">COMPREHENSIVE VIVA-VOCE</td></tr>
-                    <tr><td></td><td>Comprehensive Viva-Voce</td><td>4</td><td></td><td></td><td></td></tr>
-                    <tr class="tt-sub"><td colspan="2">Total Credits</td><td colspan="4">33</td></tr>
-                </tbody>
-            </table>
-        </div>
-        <p><strong>Class Teacher:</strong> Ms. Garima Agrawal (8989516924)</p>
-        <p><strong>Class Representatives:</strong></p>
-        <ul>
-            <li>Atharva Bhawsar - 8839091932</li>
-            <li>Ayesha Khan - 9171732729</li>
-        </ul>
-    </div>
-
-    <p class="tt-info" style="margin-top:25px;">Dr. Govind Maheshwari, Head, School of Data Science and Forecasting, Devi Ahilya Vishwavidyalaya, Takshashila Campus, Khandwa Road, Indore (M.P.)</p>
-</div>
-
-    </div>
-    <!-- End Academic Time Table Section -->
-
-    <!-- Examination Time Table Section -->
-    <div class="tt-section-wrapper" id="examination-timetable" style="border-top: 2px solid #e2e8f0; padding-top: 24px;">
-      <div class="tt-category-header">
-        <h2>Examination Time Table</h2>
-      </div>
-
-<div class="tt-section tt-exam">
-    <h3>Semester End Examination Time Table</h3>
-    <p class="tt-pdf"><a href="Revised%20Time%20Table%20Semester%20(III,%20V,VII,%20IX)%20November%20To%20December,2026.pdf" target="_blank">Download Revised Time Table - Nov/Dec 2026 (PDF)</a> &nbsp;|&nbsp; <a href="Revised%20Time%20Table%20Semester%20First%20Year+%20M.Tech(First%20and%20Third)%20Semester)%20December%202026.pdf" target="_blank">Download First Year Time Table - Dec 2026 (PDF)</a></p>
-
-    <h3>III, V, VII &amp; IX Semester (Revised) - 23 Nov to 9 Dec 2026</h3>
-    <div class="tt-semester" data-course="mba" data-sem="III">
-        <h4>MBA in Business Analytics - III Semester</h4>
-        <p class="tt-info">Time: 11:00 AM - 2:00 PM</p>
-        <div class="tt-wrapper">
-            <table class="tt-table">
-                <thead>
-                    <tr><th>Date</th><th>Day</th><th>Subject Code</th><th>Subject</th></tr>
-                </thead>
-                <tbody>
-                    <tr><td>23-11-2026</td><td>Monday</td><td>D5SA-621</td><td>Financial Analytics</td></tr>
-                    <tr><td>23-11-2026</td><td>Monday</td><td>D5SA-623</td><td>Marketing Analytics</td></tr>
-                    <tr><td>25-11-2026</td><td>Wednesday</td><td>D5SA-601</td><td>Forecasting Methods</td></tr>
-                    <tr><td>27-11-2026</td><td>Friday</td><td>D5SA-605</td><td>Natural Language Processing</td></tr>
-                    <tr><td>30-11-2026</td><td>Monday</td><td>D5SA-603</td><td>Introduction to LLM</td></tr>
-                    <tr><td>01-12-2026</td><td>Tuesday</td><td>D5SA-607</td><td>Research Methodology</td></tr>
-                    <tr><td>03-12-2026</td><td>Thursday</td><td>D5SA-643</td><td>Hadoop and Spark (Big Data)</td></tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-
-    <div class="tt-semester" data-course="msc" data-sem="III">
-        <h4>M.Sc. (Data Science &amp; Analytics) - III Semester</h4>
-        <p class="tt-info">Time: 11:00 AM - 2:00 PM</p>
-        <div class="tt-wrapper">
-            <table class="tt-table">
-                <thead>
-                    <tr><th>Date</th><th>Day</th><th>Subject Code</th><th>Subject</th></tr>
-                </thead>
-                <tbody>
-                    <tr><td>23-11-2026</td><td>Monday</td><td>DS5B-605</td><td>Reinforcement Learning</td></tr>
-                    <tr><td>25-11-2026</td><td>Wednesday</td><td>DS5B-603</td><td>Forecasting Methods</td></tr>
-                    <tr><td>27-11-2026</td><td>Friday</td><td>DS5B-621</td><td>Social Media Analytics</td></tr>
-                    <tr><td>30-11-2026</td><td>Monday</td><td>DS6A-603</td><td>Introduction to LLM</td></tr>
-                    <tr><td>01-12-2026</td><td>Tuesday</td><td>DS5B-601</td><td>Deep Learning</td></tr>
-                    <tr><td>03-12-2026</td><td>Thursday</td><td>DS5B-607</td><td>Research Methodology</td></tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-
-    <div class="tt-semester" data-course="aids" data-sem="III">
-        <h4>M.Tech AI &amp; Data Science - III Semester</h4>
-        <p class="tt-info">Time: 11:00 AM - 2:00 PM</p>
-        <div class="tt-wrapper">
-            <table class="tt-table">
-                <thead>
-                    <tr><th>Date</th><th>Day</th><th>Subject Code</th><th>Subject</th></tr>
-                </thead>
-                <tbody>
-                    <tr><td>23-11-2026</td><td>Monday</td><td>DS6A-201</td><td>Design and Analysis of Algorithms</td></tr>
-                    <tr><td>25-11-2026</td><td>Wednesday</td><td>DS6A-202</td><td>Probability Distributions</td></tr>
-                    <tr><td>27-11-2026</td><td>Friday</td><td>DS6A-203</td><td>Computer Architecture</td></tr>
-                    <tr><td>30-11-2026</td><td>Monday</td><td>DS6A-204</td><td>Numerical Methods / Engineering Economics</td></tr>
-                    <tr><td>02-12-2026</td><td>Wednesday</td><td>DS6A-205</td><td>Communication Skills</td></tr>
-                    <tr><td>04-12-2026</td><td>Friday</td><td>DS6A-206</td><td>Object Oriented Programming</td></tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-
-    <div class="tt-semester" data-course="aids" data-sem="V">
-        <h4>M.Tech AI &amp; Data Science - V Semester</h4>
-        <p class="tt-info">Time: 11:00 AM - 2:00 PM</p>
-        <div class="tt-wrapper">
-            <table class="tt-table">
-                <thead>
-                    <tr><th>Date</th><th>Day</th><th>Subject Code</th><th>Subject</th></tr>
-                </thead>
-                <tbody>
-                    <tr><td>26-11-2026</td><td>Tuesday</td><td>DS6A-301</td><td>Datamining and Data Warehousing</td></tr>
-                    <tr><td>28-11-2026</td><td>Saturday</td><td>DS6A-302</td><td>Java Programming</td></tr>
-                    <tr><td>02-12-2026</td><td>Wednesday</td><td>DS6A-303</td><td>Data Engineering</td></tr>
-                    <tr><td>04-12-2026</td><td>Friday</td><td>DS6A-304</td><td>Statistical Inference</td></tr>
-                    <tr><td>07-12-2026</td><td>Monday</td><td>DS6A-305</td><td>Soft Computing</td></tr>
-                    <tr><td>09-12-2026</td><td>Wednesday</td><td>DS6A-306</td><td>Computer Network</td></tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-
-    <div class="tt-semester" data-course="aids" data-sem="VII">
-        <h4>M.Tech AI &amp; Data Science - VII Semester</h4>
-        <p class="tt-info">Time: 11:00 AM - 2:00 PM</p>
-        <div class="tt-wrapper">
-            <table class="tt-table">
-                <thead>
-                    <tr><th>Date</th><th>Day</th><th>Subject Code</th><th>Subject</th></tr>
-                </thead>
-                <tbody>
-                    <tr><td>25-11-2026</td><td>Tuesday</td><td>DS6A-401</td><td>Data Visualization</td></tr>
-                    <tr><td>28-11-2026</td><td>Saturday</td><td>DS6A-402</td><td>Big Data Computing</td></tr>
-                    <tr><td>02-12-2026</td><td>Wednesday</td><td>DS6A-403</td><td>Cloud Computing</td></tr>
-                    <tr><td>04-12-2026</td><td>Friday</td><td>DS6A-404</td><td>Forecasting Methods</td></tr>
-                    <tr><td>07-12-2026</td><td>Monday</td><td>DS6A-406</td><td>Machine learning using Python</td></tr>
-                    <tr><td>09-12-2026</td><td>Wednesday</td><td>DS6A-405</td><td>Cryptography</td></tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-
-    <div class="tt-semester" data-course="aids" data-sem="IX">
-        <h4>M.Tech AI &amp; Data Science - IX Semester</h4>
-        <p class="tt-info">Time: 11:00 AM - 2:00 PM</p>
-        <div class="tt-wrapper">
-            <table class="tt-table">
-                <thead>
-                    <tr><th>Date</th><th>Day</th><th>Subject Code</th><th>Subject</th></tr>
-                </thead>
-                <tbody>
-                    <tr><td>26-11-2026</td><td>Tuesday</td><td>DS6A-501</td><td>Multivariate Analytics</td></tr>
-                    <tr><td>28-11-2026</td><td>Saturday</td><td>DS6A-503</td><td>Agentic AI</td></tr>
-                    <tr><td>02-12-2026</td><td>Wednesday</td><td>DS6A-511</td><td>Project Report Writing</td></tr>
-                    <tr><td>04-12-2026</td><td>Friday</td><td>DS6A-509</td><td>Natural Language Processing</td></tr>
-                    <tr><td>07-12-2026</td><td>Monday</td><td>DS6A-505</td><td>Artificial Intelligence: Foundations and Algorithms</td></tr>
-                    <tr><td>09-12-2026</td><td>Wednesday</td><td>DS6A-507</td><td>High Performance Computing</td></tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-
-    <h3>I Semester - 10 Dec to 26 Dec 2026</h3>
-    <div class="tt-semester" data-course="mba" data-sem="I">
-        <h4>MBA (Business Analytics) - I Semester</h4>
-        <p class="tt-info">Time: 11:00 AM - 2:00 PM</p>
-        <div class="tt-wrapper">
-            <table class="tt-table">
-                <thead>
-                    <tr><th>Date</th><th>Day</th><th>Subject Code</th><th>Subject</th></tr>
-                </thead>
-                <tbody>
-                    <tr><td>10-12-2026</td><td>Thursday</td><td>D5SA-501</td><td>Principles of Management</td></tr>
-                    <tr><td>12-12-2026</td><td>Saturday</td><td>D5SA-509</td><td>Probability and Statistics Methods</td></tr>
-                    <tr><td>14-12-2026</td><td>Monday</td><td>D5SA-505</td><td>Advanced Database Management Systems</td></tr>
-                    <tr><td>16-12-2026</td><td>Wednesday</td><td>D5SA-507</td><td>Python for Analytics</td></tr>
-                    <tr><td>18-12-2026</td><td>Friday</td><td>D5SA-503</td><td>Principles of Economics</td></tr>
-                    <tr><td>21-12-2026</td><td>Monday</td><td>D5SA-511</td><td>Spreadsheet Modelling</td></tr>
-                    <tr><td>23-12-2026</td><td>Wednesday</td><td>D5SA-521</td><td>Marketing Management</td></tr>
-                    <tr><td>23-12-2026</td><td>Wednesday</td><td>D5SA-523</td><td>Financial Management</td></tr>
-                    <tr><td>24-12-2026</td><td>Saturday</td><td>D5SA-533</td><td>Business report writing and communication</td></tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-
-    <div class="tt-semester" data-course="msc" data-sem="I">
-        <h4>M.Sc. (Data Science &amp; Analytics) - I Semester</h4>
-        <p class="tt-info">Time: 11:00 AM - 2:00 PM</p>
-        <div class="tt-wrapper">
-            <table class="tt-table">
-                <thead>
-                    <tr><th>Date</th><th>Day</th><th>Subject Code</th><th>Subject</th></tr>
-                </thead>
-                <tbody>
-                    <tr><td>10-12-2026</td><td>Thursday</td><td>D5SB-501</td><td>Linear Algebra and Advance Calculus</td></tr>
-                    <tr><td>12-12-2026</td><td>Saturday</td><td>D5SB-507</td><td>Probability and Statistics Methods</td></tr>
-                    <tr><td>14-12-2026</td><td>Monday</td><td>D5SB-505</td><td>Advanced Database Management System</td></tr>
-                    <tr><td>16-12-2026</td><td>Wednesday</td><td>D5SB-509</td><td>Python for Analytics</td></tr>
-                    <tr><td>18-12-2026</td><td>Friday</td><td>D5SB-511</td><td>Advanced Excel</td></tr>
-                    <tr><td>21-12-2026</td><td>Monday</td><td>D5SB-523</td><td>Technical communication</td></tr>
-                    <tr><td>23-12-2026</td><td>Wednesday</td><td>D5SB-521</td><td>Communication Skills</td></tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-
-    <div class="tt-semester" data-course="aids" data-sem="I">
-        <h4>M.Tech AI &amp; Data Science - I Semester</h4>
-        <p class="tt-info">Time: 11:00 AM - 2:00 PM</p>
-        <div class="tt-wrapper">
-            <table class="tt-table">
-                <thead>
-                    <tr><th>Date</th><th>Day</th><th>Subject Code</th><th>Subject</th></tr>
-                </thead>
-                <tbody>
-                    <tr><td>10-12-2026</td><td>Thursday</td><td>DS6A-101</td><td>Mathematics-I</td></tr>
-                    <tr><td>12-12-2026</td><td>Saturday</td><td>DS6A-102</td><td>Physics</td></tr>
-                    <tr><td>14-12-2026</td><td>Monday</td><td>DS6A-103</td><td>Descriptive Statistics</td></tr>
-                    <tr><td>16-12-2026</td><td>Wednesday</td><td>DS6A-104</td><td>Fundamentals of Programming</td></tr>
-                    <tr><td>18-12-2026</td><td>Friday</td><td>DS6A-105</td><td>Introduction to Computer Science</td></tr>
-                    <tr><td>21-12-2026</td><td>Monday</td><td>DS6A-106</td><td>Environmental Science</td></tr>
-                    <tr><td>23-12-2026</td><td>Wednesday</td><td>DS6A-107</td><td>Fundamentals of Electronics</td></tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-
-    <div class="tt-semester" data-course="ds" data-sem="I">
-        <h4>M.Tech. (DS / BDA) - I Semester</h4>
-        <p class="tt-info">Time: 11:00 AM - 2:00 PM</p>
-        <div class="tt-wrapper">
-            <table class="tt-table">
-                <thead>
-                    <tr><th>Date</th><th>Day</th><th>Subject Code</th><th>Subject</th></tr>
-                </thead>
-                <tbody>
-                    <tr><td>10-12-2026</td><td>Thursday</td><td>DS7A-701</td><td>Statistical Research Methods</td></tr>
-                    <tr><td>12-12-2026</td><td>Saturday</td><td>DS7A-703</td><td>Forecasting Methods</td></tr>
-                    <tr><td>14-12-2026</td><td>Monday</td><td>DS7A-705</td><td>Design and Analysis of Algorithms</td></tr>
-                    <tr><td>16-12-2026</td><td>Wednesday</td><td>DS7A-707</td><td>Advanced Database Management Systems</td></tr>
-                    <tr><td>18-12-2026</td><td>Friday</td><td>DS7A-709</td><td>Machine learning using Python Programming</td></tr>
-                    <tr><td>21-12-2026</td><td>Monday</td><td>DS7A-711</td><td>Introduction to LLM</td></tr>
-                    <tr><td>23-12-2026</td><td>Wednesday</td><td>DS7A-713</td><td>Advanced Excel</td></tr>
-                    <tr><td>26-12-2026</td><td>Saturday</td><td>DS7A-714</td><td>Soft Computing</td></tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-
-</div>
-    </div>
-    <!-- End Examination Time Table Section -->
 
 
 
@@ -867,34 +739,6 @@
     </div>
   </div>
 
-  <script src="js/main.js?v=2.6"></script>
-  <script>
-    function filterTimetable() {
-      var course = document.getElementById('ttFilterCourse') ? document.getElementById('ttFilterCourse').value : 'all';
-      var sem = document.getElementById('ttFilterSem') ? document.getElementById('ttFilterSem').value : 'all';
-      var semBlocks = document.querySelectorAll('.tt-semester');
-      semBlocks.forEach(function(block) {
-        var blockCourse = block.getAttribute('data-course');
-        var blockSem = block.getAttribute('data-sem');
-        var courseMatch = (course === 'all' || blockCourse === course);
-        var semMatch = (sem === 'all' || blockSem === sem);
-        block.style.display = (courseMatch && semMatch) ? '' : 'none';
-      });
-      document.querySelectorAll('.tt-section').forEach(function(section) {
-        var allSemesters = section.querySelectorAll('.tt-semester');
-        if (allSemesters.length > 0) {
-          var visibleSemesters = Array.from(allSemesters).filter(function(s) { return s.style.display !== 'none'; });
-          section.style.display = visibleSemesters.length > 0 ? '' : 'none';
-        }
-      });
-    }
-    function resetTimetableFilter() {
-      var courseSelect = document.getElementById('ttFilterCourse');
-      var semSelect = document.getElementById('ttFilterSem');
-      if (courseSelect) courseSelect.value = 'all';
-      if (semSelect) semSelect.value = 'all';
-      filterTimetable();
-    }
-  </script>
+  <script src="js/main.js?v=2.7"></script>
 </body>
 </html>
